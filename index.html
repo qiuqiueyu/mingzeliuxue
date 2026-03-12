@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>明泽留学 - 俄罗斯/白俄罗斯留学专家</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+      transition: all 0.3s ease; /* 全局过渡，所有动效更丝滑 */
+    }
+    body {
+      background-color: #f8f9fa;
+      color: #333;
+      overflow-x: hidden;
+    }
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 1. 导航栏：吸顶+滚动渐变+悬浮交互 */
+    .nav-bar {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      background-color: #fff;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      padding: 15px 0;
+      border-bottom: 2px solid #165DFF;
+    }
+    .nav-wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .nav-logo img {
+      width: 60px;
+      height: 60px;
+    }
+    .nav-logo h1 {
+      font-size: 28px;
+      color: #165DFF;
+    }
+    .nav-menu {
+      display: flex;
+      gap: 25px;
+    }
+    .nav-menu a {
+      text-decoration: none;
+      color: #333;
+      font-size: 16px;
+      font-weight: 500;
+      padding: 8px 12px;
+      border-radius: 6px;
+      position: relative;
+    }
+    /* 导航悬浮：变色+上浮+下划线 */
+    .nav-menu a:hover {
+      color: #165DFF;
+      transform: translateY(-3px);
+    }
+    .nav-menu a::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      width: 0;
+      height: 2px;
+      background-color: #165DFF;
+      transition: all 0.3s;
+      transform: translateX(-50%);
+    }
+    .nav-menu a:hover::after {
+      width: 80%;
+    }
+    .nav-contact {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+    }
+    .nav-contact .phone {
+      color: #165DFF;
+      font-weight: bold;
+    }
+    .nav-contact .btn-consult {
+      background-color: #165DFF;
+      color: white;
+      padding: 8px 20px;
+      border-radius: 20px;
+      border: none;
+      cursor: pointer;
+      font-size: 14px;
+    }
+    /* 按钮点击反馈 */
+    .nav-contact .btn-consult:active {
+      transform: scale(0.95);
+      background-color: #0F3CAD;
+    }
+
+    /* 2. 轮播图：自动+手动切换 */
+    .banner {
+      height: 450px;
+      position: relative;
+      overflow: hidden;
+      margin: 20px 0;
+      border-radius: 12px;
+    }
+    .banner-slide {
+      display: flex;
+      width: 300%; /* 3张轮播图 */
+      height: 100%;
+      transition: transform 0.5s ease;
+    }
+    .banner-item {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+    }
+    .banner-item1 {
+      background-image: url('banner1.jpg');
+    }
+    .banner-item2 {
+      background-image: url('banner2.jpg');
+    }
+    .banner-item3 {
+      background-image: url('banner3.jpg');
+    }
+    .banner-dots {
+      position: absolute;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 10px;
+    }
+    .banner-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background-color: rgba(255,255,255,0.7);
+      cursor: pointer;
+    }
+    .banner-dot.active {
+      background-color: #165DFF;
+      transform: scale(1.2);
+    }
+    .banner-arrow {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 40px;
+      height: 40px;
+      background-color: rgba(255,255,255,0.8);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      font-size: 20px;
+      color: #165DFF;
+    }
+    .banner-arrow.left {
+      left: 20px;
+    }
+    .banner-arrow.right {
+      right: 20px;
+    }
+    .banner-arrow:hover {
+      background-color: #165DFF;
+      color: white;
+    }
+
+    /* 3. 服务板块：卡片悬浮动效 */
+    .services {
+      padding: 40px 0;
+    }
+    .section-title {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    .section-title h2 {
+      font-size: 32px;
+      color: #165DFF;
+      position: relative;
+      display: inline-block;
+    }
+    .section-title h2::after {
+      content: "";
+      position: absolute;
+      bottom: -8px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 60px;
+      height: 3px;
+      background-color: #165DFF;
+    }
+    .service-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+    }
+    .service-card {
+      background-color: #fff;
+      border-radius: 10px;
+      padding: 30px 20px;
+      box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+      text-align: center;
+      border: 1px solid #eee;
+    }
+    /* 卡片悬浮：上浮+阴影加深+边框变色 */
+    .service-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 30px rgba(22, 93, 255, 0.15);
+      border-color: #165DFF;
+    }
+    .service-card img {
+      width: 80px;
+      height: 80px;
+      margin-bottom: 20px;
+    }
+    .service-card h3 {
+      font-size: 20px;
+      color: #333;
+      margin-bottom: 15px;
+    }
+    .service-card p {
+      color: #666;
+      line-height: 1.6;
+    }
+
+    /* 4. 新闻动态：标签切换+入场动画 */
+    .news {
+      padding: 40px 0;
+      background-color: #f0f7ff;
+      margin: 20px 0;
+      border-radius: 12px;
+    }
+    .news-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-bottom: 30px;
+      flex-wrap: wrap;
+    }
+    .news-tab {
+      padding: 10px 25px;
+      background-color: #fff;
+      border-radius: 20px;
+      cursor: pointer;
+      font-size: 16px;
+      border: 1px solid #eee;
+    }
+    .news-tab.active {
+      background-color: #165DFF;
+      color: white;
+      border-color: #165DFF;
+    }
+    .news-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+    }
+    .news-item {
+      background-color: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      opacity: 0; /* 初始隐藏，用于入场动画 */
+      transform: translateY(20px);
+      animation: fadeInUp 0.5s ease forwards;
+    }
+    /* 错开入场时间，更有层次感 */
+    .news-item:nth-child(1) { animation-delay: 0.1s; }
+    .news-item:nth-child(2) { animation-delay: 0.2s; }
+    .news-item:nth-child(3) { animation-delay: 0.3s; }
+    .news-item img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+    }
+    .news-item .news-content {
+      padding: 15px;
+    }
+    .news-item h4 {
+      font-size: 18px;
+      margin-bottom: 10px;
+    }
+    .news-item p {
+      color: #666;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+    .news-item .news-time {
+      color: #999;
+      font-size: 12px;
+      margin-top: 10px;
+    }
+
+    /* 5. 联系板块：二维码悬浮放大 */
+    .contact {
+      padding: 50px 0;
+      background-color: #165DFF;
+      color: white;
+      margin-top: 40px;
+    }
+    .contact-wrap {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+    .contact-info h3 {
+      font-size: 28px;
+      margin-bottom: 25px;
+    }
+    .contact-info .info-item {
+      display: flex;
+      align-items: center;
+      gap: 15px;
+      margin-bottom: 20px;
+      font-size: 18px;
+    }
+    .contact-info .info-item img {
+      width: 30px;
+      height: 30px;
+    }
+    .qrcode-box {
+      background-color: #fff;
+      padding: 15px;
+      border-radius: 10px;
+    }
+    .qrcode-box img {
+      width: 200px;
+      height: 200px;
+    }
+    /* 二维码悬浮放大 */
+    .qrcode-box:hover {
+      transform: scale(1.05);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+    }
+    .qrcode-box p {
+      text-align: center;
+      color: #165DFF;
+      font-weight: bold;
+      margin-top: 10px;
+    }
+
+    /* 通用动画 */
+    @keyframes fadeInUp {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* 响应式适配 */
+    @media (max-width: 768px) {
+      .nav-wrap {
+        flex-direction: column;
+        gap: 15px;
+      }
+      .banner {
+        height: 250px;
+      }
+      .service-grid {
+        grid-template-columns: 1fr;
+      }
+      .contact-wrap {
+        gap: 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 导航栏 -->
+  <div class="nav-bar" id="navBar">
+    <div class="container nav-wrap">
+      <div class="nav-logo">
+        <img src="mingze-logo.png" alt="明泽留学logo">
+        <h1>明泽留学</h1>
+      </div>
+      <div class="nav-menu">
+        <a href="#home">首页</a>
+        <a href="#services">核心服务</a>
+        <a href="#news">留学动态</a>
+        <a href="#contact">联系我们</a>
+        <a href="#about">关于我们</a>
+      </div>
+      <div class="nav-contact">
+        <div class="phone">188-8888-8888（同微信）</div>
+        <button class="btn-consult">立即咨询</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 轮播图 -->
+  <div class="container">
+    <div class="banner" id="banner">
+      <div class="banner-slide" id="bannerSlide">
+        <div class="banner-item banner-item1"></div>
+        <div class="banner-item banner-item2"></div>
+        <div class="banner-item banner-item3"></div>
+      </div>
+      <div class="banner-arrow left" id="bannerLeft">&lt;</div>
+      <div class="banner-arrow right" id="bannerRight">&gt;</div>
+      <div class="banner-dots">
+        <div class="banner-dot active" data-index="0"></div>
+        <div class="banner-dot" data-index="1"></div>
+        <div class="banner-dot" data-index="2"></div>
+      </div>
+    </div>
+
+    <!-- 核心服务 -->
+    <div class="services" id="services">
+      <div class="section-title">
+        <h2>核心服务</h2>
+      </div>
+      <div class="service-grid">
+        <div class="service-card">
+          <img src="service1.png" alt="学校申请">
+          <h3>学校申请</h3>
+          <p>定制俄罗斯/白俄罗斯院校申请方案，全程指导材料准备，提高录取率。</p>
+        </div>
+        <div class="service-card">
+          <img src="service2.png" alt="签证协助">
+          <h3>邀请函签证协助</h3>
+          <p>专业办理入学邀请函，全程指导签证材料，大幅提升签证通过率。</p>
+        </div>
+        <div class="service-card">
+          <img src="service3.png" alt="俄语辅导">
+          <h3>俄语辅导</h3>
+          <p>零基础到进阶俄语课程，针对性辅导入学考试，快速提升应用能力。</p>
+        </div>
+        <div class="service-card">
+          <img src="service4.png" alt="考试补课">
+          <h3>考试补课</h3>
+          <p>一对一专业课补课，精准攻克难点，助力顺利通过院校考试。</p>
+        </div>
+        <div class="service-card">
+          <img src="service5.png" alt="接机送校">
+          <h3>接机送校</h3>
+          <p>境外专人接机，安全送达学校/住宿地，解决落地后顾之忧。</p>
+        </div>
+        <div class="service-card">
+          <img src="service6.png" alt="租房保障">
+          <h3>租房保障+生活助力</h3>
+          <p>筛选合规房源，协助租房签约，提供生活缴费、就医等全流程支持。</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 新闻动态 -->
+    <div class="news" id="news">
+      <div class="section-title">
+        <h2 style="color: #165DFF;">留学动态</h2>
+      </div>
+      <div class="news-tabs">
+        <div class="news-tab active" data-type="all">全部</div>
+        <div class="news-tab" data-type="policy">政策资讯</div>
+        <div class="news-tab" data-type="case">成功案例</div>
+        <div class="news-tab" data-type="activity">机构活动</div>
+      </div>
+      <div class="news-list" id="newsList">
+        <div class="news-item" data-type="policy">
+          <img src="news1.jpg" alt="白俄留学政策">
+          <div class="news-content">
+            <h4>🇷🇺 2026赴俄入系重磅改革｜朋友圈最全避坑指南</h4>
+            <p>今年赴俄留学的规则真的变天了！🤯 这几天把各种官方通知和内部消息都扒透了，总结出这6条大实话，打算走2026入系的宝子们必须码住，不然很容易错过报名！
+所有大学今年强制统一走平台！必须通过俄罗斯的「gosuslugi（国家服务）」旗下的 RuID平台 提交材料。
+虽然现在支持海外注册，但我看了一眼，系统里连“申报大学”的按钮都还没上线，纯纯是个空架子，大家别着急去瞎折腾，等系统准备好了再动！
+以前大家习惯的“拖到10月再决定”“考不上莫大再去别的”，今年彻底不可能了！
+今年的招生权从学校手里收归到了俄罗斯教育部。
+</p>
+            <div class="news-time">2026-03-15</div>
+          </div>
+        </div>
+        <div class="news-item" data-type="case">
+          <img src="news2.jpg" alt="录取案例">
+          <div class="news-content">
+            <h4>留俄学子速看！认证红线+受控名单，两大保命提醒</h4>
+            <p>一、学历认证（越来越严，无申诉机会）
+1. 仅公立认证名单内院校，正规本硕博/专家项目可认证，语言班、短期/非全日制均不通过。
+2. 每学制年（9月-次年6月）在俄停留超180天，差太多直接凉，差几天需提前补证明。
+3. 少回国！签证出问题尽快回俄处理；毕业前把所有补充证明开好，回国后学校不受理。
+4. 核心：拿到毕业证≠认证成功，别赌政策！
+二、俄罗斯受控名单（易误列，后果严重）
+1. 列入原因多：大额转账、换黑钱、落地签异常、签证取消、行政罚款等，甚至有同名误列。
+2. 判定信号：银行卡冻结、收短信提醒，无法坐俄境内飞机火车，账户停用，月取现仅3万卢布。</p>
+            <div class="news-time">2026-03-10</div>
+          </div>
+        </div>
+        <div class="news-item" data-type="activity">
+          <img src="news3.jpg" alt="俄语课程">
+          <div class="news-content">
+            <h4>俄留学转学紧急通道博二/博三即将被开除、暂未出приказ的同学</h4>
+            <p>博二/博三即将被开除、暂未出приказ的同学
+✅ 同专业代码平转
+✅ 小城市院校，学费仅莫斯科一半
+✅ 学校协助国考，顺利毕业
+
+🎓 本科/硕士（莫斯科院校）
+可平转/降转
+本科：大二/大三
+硕士：仅限一年级
+⚠️ 非100%成功，但文科此前不可转的现已开放渠道
+
+📄 已收到开除令，想转回莫斯科院校也有机会
+需看成绩单，开除超过6个月基本无望
+有需求带文件速询，名额有限！</p>
+            <div class="news-time">2026-03-05</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 联系我们 -->
+  <div class="contact" id="contact">
+    <div class="container contact-wrap">
+      <div class="contact-info">
+        <h3>随时为你解答留学疑问</h3>
+        <div class="info-item">
+          <img src="icon-phone.png" alt="电话图标">
+          <span>400-123-4567 / 138-8888-8888</span>
+        </div>
+        <div class="info-item">
+          <img src="icon-wechat.png" alt="微信图标">
+          <span>DVAS007（微信同号）</span>
+        </div>
+        <div class="info-item">
+          <img src="icon-address.png" alt="地址图标">
+          <span>俄罗斯 莫斯科 </span>
+        </div>
+      </div>
+      <div class="qrcode-box">
+        <img src="wechat-qrcode.png" alt="微信二维码">
+        <p>扫码添加微信咨询</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // 1. 导航栏滚动渐变效果
+    window.addEventListener('scroll', function() {
+      const navBar = document.getElementById('navBar');
+      if (window.scrollY > 50) {
+        navBar.style.backgroundColor = '#fff';
+        navBar.style.boxShadow = '0 4px 20px rgba(22, 93, 255, 0.1)';
+      } else {
+        navBar.style.backgroundColor = '#fff';
+        navBar.style.boxShadow = '0 2px 10px rgba(0,0,0,0.05)';
+      }
+    });
+
+    // 2. 轮播图交互（自动+手动切换）
+    let currentSlide = 0;
+    const bannerSlide = document.getElementById('bannerSlide');
+    const bannerDots = document.querySelectorAll('.banner-dot');
+    const bannerLeft = document.getElementById('bannerLeft');
+    const bannerRight = document.getElementById('bannerRight');
+
+    // 切换轮播图函数
+    function changeSlide(index) {
+      currentSlide = index;
+      bannerSlide.style.transform = `translateX(-${currentSlide * 33.33}%)`;
+      // 更新轮播点高亮
+      bannerDots.forEach((dot, i) => {
+        dot.classList.toggle('active', i === currentSlide);
+      });
+    }
+
+    // 点击轮播点切换
+    bannerDots.forEach((dot, i) => {
+      dot.addEventListener('click', () => changeSlide(i));
+    });
+
+    // 左右箭头切换
+    bannerLeft.addEventListener('click', () => {
+      currentSlide = (currentSlide - 1 + 3) % 3;
+      changeSlide(currentSlide);
+    });
+    bannerRight.addEventListener('click', () => {
+      currentSlide = (currentSlide + 1) % 3;
+      changeSlide(currentSlide);
+    });
+
+    // 自动轮播（3秒切换一次）
+    setInterval(() => {
+      currentSlide = (currentSlide + 1) % 3;
+      changeSlide(currentSlide);
+    }, 3000);
+
+    // 3. 新闻标签切换交互
+    const newsTabs = document.querySelectorAll('.news-tab');
+    const newsItems = document.querySelectorAll('.news-item');
+
+    newsTabs.forEach(tab => {
+      tab.addEventListener('click', () => {
+        // 移除所有标签高亮
+        newsTabs.forEach(t => t.classList.remove('active'));
+        // 当前标签高亮
+        tab.classList.add('active');
+        const type = tab.dataset.type;
+        
+        // 筛选新闻
+        newsItems.forEach(item => {
+          if (type === 'all' || item.dataset.type === type) {
+            item.style.display = 'block';
+          } else {
+            item.style.display = 'none';
+          }
+        });
+      });
+    });
+
+    // 4. 平滑滚动（点击导航跳转到对应板块）
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function(e) {
+        e.preventDefault();
+        const targetId = this.getAttribute('href');
+        const targetElement = document.querySelector(targetId);
+        if (targetElement) {
+          targetElement.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
