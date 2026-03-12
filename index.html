@@ -20,47 +20,57 @@
     .container {
       max-width: 1200px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 10px; /* 减小移动端内边距 */
     }
 
-    /* 1. 导航栏：吸顶+滚动渐变+悬浮交互 */
+    /* 1. 导航栏：吸顶+滚动渐变+悬浮交互+移动端适配 */
     .nav-bar {
       position: sticky;
       top: 0;
       z-index: 999;
       background-color: #fff;
       box-shadow: 0 2px 10px rgba(0,0,0,0.05);
-      padding: 15px 0;
+      padding: 10px 0; /* 减小导航栏上下内边距 */
       border-bottom: 2px solid #165DFF;
+      width: 100%; /* 确保导航栏占满宽度 */
     }
     .nav-wrap {
       display: flex;
       justify-content: space-between;
       align-items: center;
+      padding: 0 10px; /* 增加左右内边距，防止内容贴边 */
+      flex-wrap: wrap; /* 允许子元素换行 */
+      row-gap: 10px; /* 换行后元素间距 */
     }
     .nav-logo {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
+      flex-shrink: 0; /* 防止logo被压缩 */
     }
     .nav-logo img {
-      width: 60px;
-      height: 60px;
+      width: 45px; /* 移动端缩小logo */
+      height: 45px;
     }
     .nav-logo h1 {
-      font-size: 28px;
+      font-size: 20px; /* 移动端缩小标题 */
       color: #165DFF;
     }
     .nav-menu {
       display: flex;
-      gap: 25px;
+      gap: 15px; /* 移动端减小菜单间距 */
+      order: 3; /* 移动端菜单换行后显示在最后 */
+      width: 100%; /* 菜单占满整行 */
+      justify-content: center; /* 菜单居中显示 */
+      flex-wrap: wrap; /* 菜单选项自动换行 */
+      padding: 5px 0;
     }
     .nav-menu a {
       text-decoration: none;
       color: #333;
-      font-size: 16px;
+      font-size: 14px; /* 移动端缩小菜单字体 */
       font-weight: 500;
-      padding: 8px 12px;
+      padding: 6px 10px; /* 减小菜单内边距 */
       border-radius: 6px;
       position: relative;
     }
@@ -86,20 +96,24 @@
     .nav-contact {
       display: flex;
       align-items: center;
-      gap: 15px;
+      gap: 10px; /* 移动端减小间距 */
+      flex-shrink: 0; /* 防止联系方式被压缩 */
     }
     .nav-contact .phone {
       color: #165DFF;
       font-weight: bold;
+      font-size: 14px; /* 移动端缩小手机号字体 */
+      white-space: nowrap; /* 防止手机号换行 */
     }
     .nav-contact .btn-consult {
       background-color: #165DFF;
       color: white;
-      padding: 8px 20px;
+      padding: 6px 15px; /* 移动端减小按钮内边距 */
       border-radius: 20px;
       border: none;
       cursor: pointer;
-      font-size: 14px;
+      font-size: 13px; /* 移动端缩小按钮字体 */
+      white-space: nowrap; /* 防止按钮文字换行 */
     }
     /* 按钮点击反馈 */
     .nav-contact .btn-consult:active {
@@ -107,13 +121,13 @@
       background-color: #0F3CAD;
     }
 
-    /* 2. 轮播图：自动+手动切换 */
+    /* 2. 轮播图：自动+手动切换+移动端适配 */
     .banner {
-      height: 450px;
+      height: 250px; /* 移动端默认降低轮播图高度 */
       position: relative;
       overflow: hidden;
-      margin: 20px 0;
-      border-radius: 12px;
+      margin: 15px 0;
+      border-radius: 8px; /* 移动端减小圆角 */
     }
     .banner-slide {
       display: flex;
@@ -138,15 +152,15 @@
     }
     .banner-dots {
       position: absolute;
-      bottom: 20px;
+      bottom: 15px;
       left: 50%;
       transform: translateX(-50%);
       display: flex;
-      gap: 10px;
+      gap: 8px;
     }
     .banner-dot {
-      width: 12px;
-      height: 12px;
+      width: 10px; /* 移动端缩小轮播点 */
+      height: 10px;
       border-radius: 50%;
       background-color: rgba(255,255,255,0.7);
       cursor: pointer;
@@ -159,38 +173,38 @@
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
+      width: 30px; /* 移动端缩小箭头 */
+      height: 30px;
       background-color: rgba(255,255,255,0.8);
       border-radius: 50%;
       display: flex;
       align-items: center;
       justify-content: center;
       cursor: pointer;
-      font-size: 20px;
+      font-size: 16px; /* 移动端缩小箭头字体 */
       color: #165DFF;
     }
     .banner-arrow.left {
-      left: 20px;
+      left: 10px;
     }
     .banner-arrow.right {
-      right: 20px;
+      right: 10px;
     }
     .banner-arrow:hover {
       background-color: #165DFF;
       color: white;
     }
 
-    /* 3. 服务板块：卡片悬浮动效 */
+    /* 3. 服务板块：卡片悬浮动效+移动端适配 */
     .services {
-      padding: 40px 0;
+      padding: 30px 0; /* 移动端减小上下内边距 */
     }
     .section-title {
       text-align: center;
-      margin-bottom: 40px;
+      margin-bottom: 30px; /* 移动端减小标题下间距 */
     }
     .section-title h2 {
-      font-size: 32px;
+      font-size: 24px; /* 移动端缩小标题字体 */
       color: #165DFF;
       position: relative;
       display: inline-block;
@@ -198,22 +212,22 @@
     .section-title h2::after {
       content: "";
       position: absolute;
-      bottom: -8px;
+      bottom: -6px;
       left: 50%;
       transform: translateX(-50%);
-      width: 60px;
+      width: 50px; /* 移动端缩小下划线 */
       height: 3px;
       background-color: #165DFF;
     }
     .service-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 25px;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* 减小卡片最小宽度 */
+      gap: 20px; /* 移动端减小卡片间距 */
     }
     .service-card {
       background-color: #fff;
       border-radius: 10px;
-      padding: 30px 20px;
+      padding: 20px 15px; /* 移动端减小卡片内边距 */
       box-shadow: 0 5px 15px rgba(0,0,0,0.05);
       text-align: center;
       border: 1px solid #eee;
@@ -225,40 +239,41 @@
       border-color: #165DFF;
     }
     .service-card img {
-      width: 80px;
-      height: 80px;
-      margin-bottom: 20px;
+      width: 70px; /* 移动端缩小服务图标 */
+      height: 70px;
+      margin-bottom: 15px; /* 移动端减小图标下间距 */
     }
     .service-card h3 {
-      font-size: 20px;
+      font-size: 18px; /* 移动端缩小卡片标题 */
       color: #333;
-      margin-bottom: 15px;
+      margin-bottom: 12px;
     }
     .service-card p {
       color: #666;
       line-height: 1.6;
+      font-size: 14px; /* 移动端缩小卡片文字 */
     }
 
-    /* 4. 新闻动态：标签切换+入场动画 */
+    /* 4. 新闻动态：标签切换+入场动画+移动端适配 */
     .news {
-      padding: 40px 0;
+      padding: 30px 0; /* 移动端减小上下内边距 */
       background-color: #f0f7ff;
-      margin: 20px 0;
-      border-radius: 12px;
+      margin: 15px 0;
+      border-radius: 8px; /* 移动端减小圆角 */
     }
     .news-tabs {
       display: flex;
       justify-content: center;
-      gap: 15px;
-      margin-bottom: 30px;
+      gap: 10px; /* 移动端减小标签间距 */
+      margin-bottom: 25px;
       flex-wrap: wrap;
     }
     .news-tab {
-      padding: 10px 25px;
+      padding: 8px 20px; /* 移动端减小标签内边距 */
       background-color: #fff;
       border-radius: 20px;
       cursor: pointer;
-      font-size: 16px;
+      font-size: 14px; /* 移动端缩小标签字体 */
       border: 1px solid #eee;
     }
     .news-tab.active {
@@ -268,8 +283,8 @@
     }
     .news-list {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 20px;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* 减小新闻卡片最小宽度 */
+      gap: 15px; /* 移动端减小新闻卡片间距 */
     }
     .news-item {
       background-color: #fff;
@@ -285,64 +300,67 @@
     .news-item:nth-child(3) { animation-delay: 0.3s; }
     .news-item img {
       width: 100%;
-      height: 180px;
+      height: 160px; /* 移动端缩小新闻图片高度 */
       object-fit: cover;
     }
     .news-item .news-content {
-      padding: 15px;
+      padding: 12px; /* 移动端减小新闻内容内边距 */
     }
     .news-item h4 {
-      font-size: 18px;
-      margin-bottom: 10px;
+      font-size: 16px; /* 移动端缩小新闻标题 */
+      margin-bottom: 8px;
     }
     .news-item p {
       color: #666;
-      font-size: 14px;
+      font-size: 13px; /* 移动端缩小新闻文字 */
       line-height: 1.5;
     }
     .news-item .news-time {
       color: #999;
       font-size: 12px;
-      margin-top: 10px;
+      margin-top: 8px;
     }
 
-    /* 5. 联系板块：二维码悬浮放大 */
+    /* 5. 联系板块：二维码悬浮放大+移动端适配 */
     .contact {
-      padding: 50px 0;
+      padding: 40px 0; /* 移动端减小上下内边距 */
       background-color: #165DFF;
       color: white;
-      margin-top: 40px;
+      margin-top: 30px;
+      width: 100%; /* 确保联系板块占满宽度 */
     }
     .contact-wrap {
       display: flex;
       justify-content: center;
       align-items: center;
-      gap: 60px;
+      gap: 30px; /* 移动端减小间距 */
       flex-wrap: wrap;
+      padding: 0 10px;
     }
     .contact-info h3 {
-      font-size: 28px;
-      margin-bottom: 25px;
+      font-size: 22px; /* 移动端缩小联系标题 */
+      margin-bottom: 20px;
+      text-align: center; /* 移动端标题居中 */
     }
     .contact-info .info-item {
       display: flex;
       align-items: center;
-      gap: 15px;
-      margin-bottom: 20px;
-      font-size: 18px;
+      gap: 12px; /* 移动端减小图标间距 */
+      margin-bottom: 15px;
+      font-size: 16px; /* 移动端缩小联系文字 */
     }
     .contact-info .info-item img {
-      width: 30px;
-      height: 30px;
+      width: 25px; /* 移动端缩小联系图标 */
+      height: 25px;
     }
     .qrcode-box {
       background-color: #fff;
-      padding: 15px;
+      padding: 12px; /* 移动端减小二维码内边距 */
       border-radius: 10px;
     }
     .qrcode-box img {
-      width: 200px;
-      height: 200px;
+      width: 180px; /* 移动端缩小二维码 */
+      height: 180px;
     }
     /* 二维码悬浮放大 */
     .qrcode-box:hover {
@@ -353,7 +371,8 @@
       text-align: center;
       color: #165DFF;
       font-weight: bold;
-      margin-top: 10px;
+      margin-top: 8px;
+      font-size: 14px; /* 移动端缩小二维码文字 */
     }
 
     /* 通用动画 */
@@ -364,20 +383,56 @@
       }
     }
 
-    /* 响应式适配 */
-    @media (max-width: 768px) {
-      .nav-wrap {
-        flex-direction: column;
-        gap: 15px;
-      }
+    /* 响应式适配 - 针对平板和手机优化 */
+    @media (min-width: 769px) {
+      /* 大屏设备恢复原有样式 */
       .banner {
-        height: 250px;
+        height: 450px;
       }
-      .service-grid {
-        grid-template-columns: 1fr;
+      .nav-logo img {
+        width: 60px;
+        height: 60px;
       }
-      .contact-wrap {
-        gap: 30px;
+      .nav-logo h1 {
+        font-size: 28px;
+      }
+      .nav-menu {
+        order: initial;
+        width: auto;
+        gap: 25px;
+        padding: 0;
+      }
+      .nav-menu a {
+        font-size: 16px;
+        padding: 8px 12px;
+      }
+      .nav-contact .phone {
+        font-size: 16px;
+      }
+      .nav-contact .btn-consult {
+        padding: 8px 20px;
+        font-size: 14px;
+      }
+      .contact-info h3 {
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      /* 小屏手机额外优化 */
+      .nav-contact {
+        width: 100%;
+        justify-content: center; /* 联系方式居中 */
+      }
+      .banner-arrow {
+        display: none; /* 极小屏隐藏轮播箭头，仅保留圆点切换 */
+      }
+      .service-card {
+        padding: 15px 10px;
+      }
+      .qrcode-box img {
+        width: 150px;
+        height: 150px;
       }
     }
   </style>
@@ -390,16 +445,16 @@
         <img src="mingze-logo.png" alt="明泽留学logo">
         <h1>明泽留学</h1>
       </div>
+      <div class="nav-contact">
+        <div class="phone">188-8888-8888（同微信）</div>
+        <button class="btn-consult">立即咨询</button>
+      </div>
       <div class="nav-menu">
         <a href="#home">首页</a>
         <a href="#services">核心服务</a>
         <a href="#news">留学动态</a>
         <a href="#contact">联系我们</a>
         <a href="#about">关于我们</a>
-      </div>
-      <div class="nav-contact">
-        <div class="phone">188-8888-8888（同微信）</div>
-        <button class="btn-consult">立即咨询</button>
       </div>
     </div>
   </div>
